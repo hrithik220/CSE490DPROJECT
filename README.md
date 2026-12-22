@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # The Predictability Trap
 
 **Passing Pattern Predictability and Turnover Vulnerability in Football Using Machine Learning**
@@ -395,3 +396,6 @@ StatsBomb Open Data is released under CC BY-NC-SA 4.0. Attribution to StatsBomb
 is given on the poster. The event data itself is not redistributed in this
 repository; `data/download_statsbomb.py` fetches it from the official
 repository.
+=======
+# CSE490DPROJECT
+>>>>>>> 22bd2283686c77a2f2f6a853ce64f890b31167f6
