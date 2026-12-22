@@ -1,0 +1,8 @@
+task,model,accuracy,top3_accuracy,log_loss,brier_score,n_test,n_classes,precision,recall,f1,roc_auc,pr_auc
+A_next_pass_zone,Most-frequent class,0.0375,0.0485,34.6919,1.925,19998,50.0,,,,,
+A_next_pass_zone,Historical transition,0.0893,0.2396,4.9461,0.9756,19998,50.0,,,,,
+A_next_pass_zone,Logistic regression,0.1565,0.3859,2.8755,0.9175,19998,50.0,,,,,
+A_next_pass_zone,Random forest,0.1642,0.3898,2.9635,0.9237,19998,50.0,,,,,
+B_turnover,Most-frequent class,0.9251,,2.6981,0.0749,23178,,0.0,0.0,0.0,0.5,0.0749
+B_turnover,Logistic regression,0.8819,,0.2797,0.089,23178,,0.3803,0.9176,0.5377,0.9498,0.5619
+B_turnover,Random forest,0.9164,,0.2586,0.072,23178,,0.4693,0.8899,0.6145,0.9496,0.5973

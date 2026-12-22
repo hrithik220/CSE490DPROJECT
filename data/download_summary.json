@@ -1,0 +1,26 @@
+[
+  {
+    "competition_id": 11,
+    "competition": "La Liga",
+    "season_id": 4,
+    "season": "2018/2019",
+    "matches": 34,
+    "teams": 20
+  },
+  {
+    "competition_id": 11,
+    "competition": "La Liga",
+    "season_id": 90,
+    "season": "2020/2021",
+    "matches": 35,
+    "teams": 19
+  },
+  {
+    "competition_id": 7,
+    "competition": "Ligue 1",
+    "season_id": 235,
+    "season": "2022/2023",
+    "matches": 32,
+    "teams": 20
+  }
+]

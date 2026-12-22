@@ -1,0 +1,195 @@
+================================================================================
+CSE490D -- FINAL SUBMISSION CHECKLIST
+"The Predictability Trap: Passing Pattern Predictability and Turnover
+ Vulnerability in Football Using Machine Learning"
+BRAC University -- Department of Computer Science and Engineering
+Poster presentation: Tuesday, 22 December 2026
+================================================================================
+
+Print this, work down it, and tick each box. Items marked  ***  MUST be done
+before you submit; the rest are strongly recommended.
+
+--------------------------------------------------------------------------------
+SECTION A -- THE ONE EDIT YOU STILL HAVE TO MAKE  (*** required, do this first)
+--------------------------------------------------------------------------------
+
+[ ] A1. Open  CSE490D_Poster/poster.tex
+[ ] A2. Search for the marker comment  "SUBMISSION STEP 1 of 1"
+[ ] A3. Replace the four team members, keeping the "Name (Student ID)" format:
+         [TEAM MEMBER 1]  ->  Your Name (Student ID)
+         [TEAM MEMBER 2]  ->  Team member 2 (Student ID)
+         [TEAM MEMBER 3]  ->  Team member 3 (Student ID)
+         [TEAM MEMBER 4]  ->  Team member 4 (Student ID)
+[ ] A4. Replace the repository URL, in BOTH places:
+         \newcommand{\RepositoryURL}{https://github.com/REPLACE-ME/...}
+         \qrlink{https://github.com/REPLACE-ME/...}
+     The QR line must be a LITERAL argument. It cannot be written as
+     \qrlink{\RepositoryURL}, because the official class stores this field
+     with \csname, which silently drops the underscore in the URL and makes
+     the QR code point at a broken address.
+[ ] A5. Use a real, working https:// address. The QR code is rendered from
+     this exact string, so a placeholder link produces a QR code that leads
+     nowhere.
+[ ] A6. Recompile TWICE (pdflatex poster.tex, then pdflatex poster.tex).
+     The second pass is what regenerates the QR code in the .aux file.
+
+--------------------------------------------------------------------------------
+SECTION B -- COMPILE AND TECHNICAL VERIFICATION  (*** required)
+--------------------------------------------------------------------------------
+
+[ ] B1. Compile is clean:
+         cd CSE490D_Poster
+         pdflatex poster.tex
+         pdflatex poster.tex
+[ ] B2. Exit status is 0 and the build ends with "Output written on
+     poster.pdf (1 page, ...)"
+[ ] B3. Output is exactly ONE page. Check the page count in the PDF viewer.
+[ ] B4. Page size is exactly 48 x 24 inches.
+     Check: File > Properties > Page Size, or run:
+         python -c "import pymupdf;d=pymupdf.open('CSE490D_Poster/poster.pdf');\
+         r=d[0].rect;print(r.width/72,'x',r.height/72)"
+     Expected: 48.0 x 24.0
+[ ] B5. No LaTeX errors. Search poster.log for:
+         ! LaTeX Error
+         ! Undefined control sequence
+     Expected: no matches.
+[ ] B6. No overfull or underfull boxes that push content out of a column:
+         grep -c "Overfull" poster.log
+     Expected: 0 (or only trivial ones inside a figure).
+[ ] B7. No undefined references or citations:
+         grep -i "undefined" poster.log
+         Expected: no matches.
+[ ] B8. All four columns report as filled without spilling. The build prints
+     one line per column, for example:
+         researchposter: column 1 is 93 percent full (26 mm free)
+         researchposter: column 2 is 100 percent full (0 mm free)
+     Expected: no column reports as overflowing. If one does, shorten the
+     prose in that column. Do NOT reduce the font size.
+[ ] B9. The QR code is present in the top-right of the title band and scans
+     to your repository. Test it with a phone camera, not by eye.
+[ ] B10. The BRAC University logo is present in the title band.
+[ ] B11. All four figures render (pass distribution, pitch passing network,
+     turnover by zone, predictability vs turnover). No empty frame, no
+     "File not found" placeholder.
+[ ] B12. No placeholder text survives anywhere in the PDF. Search the
+     extracted text for: TEAM MEMBER, REPOSITORY URL, REPLACE-ME, TODO,
+     XXX, lorem ipsum.
+[ ] B13. Copy the compiled poster to the submission name:
+         copy CSE490D_Poster\poster.pdf Final_CSE490D_Poster.pdf
+     (re-run this after every recompile)
+
+--------------------------------------------------------------------------------
+SECTION C -- CONTENT AND ACADEMIC INTEGRITY  (*** required)
+--------------------------------------------------------------------------------
+
+[ ] C1. Every number on the poster matches outputs/. Spot-check these:
+         98 matches           45 teams
+         106,970 passes       16,070 possessions
+         0.1642 top-1         0.3898 top-3
+         0.950 ROC-AUC        -0.0154 point-biserial r
+         0.877 / 0.416 / 0.609 %  turnover by tertile
+[ ] C2. The poster states that H1 is NOT supported, and that the association
+     is weak and slightly negative. This is the honest finding -- do not
+     soften it, and do not write the poster as if H1 had been confirmed.
+[ ] C3. The poster does not claim causation, and does not claim that an
+     opponent actually anticipated a pass.
+[ ] C4. The base paper's findings are attributed to Garrido et al. and are
+     never presented as this project's own results.
+[ ] C5. The abstract is under 80 words and distinguishes proposed work from
+     completed work.
+[ ] C6. All ten references are real, with correct authors, years and DOIs.
+     Spot-check against References.txt.
+[ ] C7. Results are labelled as preliminary, which they are.
+[ ] C8. Every group member can explain every section. Walk through the viva
+     document and make sure each of you can answer every question in it.
+
+--------------------------------------------------------------------------------
+SECTION D -- VIVA AND PRESENTATION MATERIALS  (*** required)
+--------------------------------------------------------------------------------
+
+[ ] D1. Viva_Preparation.pdf opens, and the Bangla text renders as actual
+     Bangla script -- not blank space and not boxes.
+[ ] D2. The viva document contains 52 questions, each with an English answer
+     and a Bangla explanation.
+[ ] D3. Presentation_Script.pdf opens. It has the 30-second introduction, the
+     1-minute explanation, the 3-minute script, the section-by-section guide,
+     and the table of numbers you must remember.
+[ ] D4. Read the 3-minute script aloud at least twice with a timer. It should
+     land close to 3 minutes.
+[ ] D5. Every group member rehearses the 30-second introduction.
+[ ] D6. Prepare for the eleven questions the instructor is most likely to
+     ask: what is the predictability trap; how is this different from the base
+     paper; how is predictability measured; how is a turnover defined; why
+     might predictable passing raise risk; can it also be beneficial; how is
+     the hypothesis tested; how is data leakage prevented; what does each
+     graph show; can we claim causation; what is the original contribution.
+
+--------------------------------------------------------------------------------
+SECTION E -- PACKAGING  (*** required)
+--------------------------------------------------------------------------------
+
+[ ] E1. CSE490D_Overleaf_Project.zip exists and contains:
+         poster.tex
+         researchposter.cls        (official class, unmodified)
+         bracu_logo.pdf
+         figures/ (all included figures)
+[ ] E2. The ZIP has NO stray files: no poster.log, no poster.aux, no .png
+     screenshots, no diagnostic artefacts.
+[ ] E3. Test the ZIP before relying on it:
+         - Upload it to Overleaf as a new project
+         - Confirm the main document is set to poster.tex
+         - Confirm the compiler is pdfLaTeX (not XeLaTeX or LuaLaTeX)
+         - Confirm it compiles to one page with no errors
+[ ] E4. The final PDF to upload through the Google Form is
+     Final_CSE490D_Poster.pdf:
+         https://forms.gle/WU6MNTzLyqhk2y696
+[ ] E5. File size sanity check -- the poster PDF should be a few hundred kB
+     (vector figures, not rasterised images).
+
+--------------------------------------------------------------------------------
+SECTION F -- CLEANUP  (recommended)
+--------------------------------------------------------------------------------
+
+[ ] F1. Remove diagnostic artefacts:
+         CSE490D_Poster\_diag.cls
+         CSE490D_Poster\_refs_stash.tex
+         CSE490D_Poster\poster_diag.tex / .aux / .log / .pdf
+         CSE490D_Poster\poster.log / poster.aux
+[ ] F2. Remove rendered check images (c12-1.png, c2fig-1.png, col_full-1.png,
+     f4-1.png, flow-1.png, full-1.png) and the check files _chk_*.png,
+     _qr.png, _cs_test.tex.
+[ ] F3. The root poster.tex is a stale earlier copy. The authoritative
+     poster source is CSE490D_Poster\poster.tex. Either delete the root copy
+     or replace it with the authoritative one, so nobody edits the wrong
+     file by mistake.
+
+--------------------------------------------------------------------------------
+SECTION G -- PRESENTATION DAY  (recommended)
+--------------------------------------------------------------------------------
+
+[ ] G1. Print the poster at the intended size. Check the print size is
+     48 x 24 inches -- or confirm with the instructor whether the poster
+     will be presented on screen from the PDF instead.
+[ ] G2. Bring a USB drive with poster.pdf and the Overleaf ZIP, in case the
+     submission needs to be shown from your own machine.
+[ ] G3. Bring the viva document on a phone or laptop, not just on paper.
+[ ] G4. Every team member can state the headline finding in one sentence:
+     "Predictability did not predict turnovers. The link was weak and
+     slightly negative, so we report H1 as not supported."
+
+================================================================================
+BEFORE YOU SUBMIT -- THE THREE THINGS MOST LIKELY TO LOSE MARKS
+================================================================================
+
+1. A QR code that scans to a placeholder address. Fix A4 and A5, and test
+   the scan with a phone.
+
+2. A poster that reads as if H1 were confirmed. It was not. The grade is in
+   the honest negative result and in how clearly you can defend it, not in
+   whether the hypothesis was right.
+
+3. A group member who cannot explain the negative result. Every member of
+   the team should be able to answer: what did we expect, what did we find,
+   and why do we think the two differ?
+
+================================================================================

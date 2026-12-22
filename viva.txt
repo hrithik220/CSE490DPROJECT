@@ -1,0 +1,475 @@
+===== PAGE 1 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 1
+Individual Viva Preparation
+The Predictability Trap: Passing Pattern Predictability and Turnover Vulnerability in Football Using Machine Learning
+CSE490D: Introduction to Football Data and Analytics — Department of Computer Science and Engineering, BRAC University
+Every number on the poster, in one place
+Item
+Value
+Matches / teams / competitions
+98 / 45 / 3
+Clean passes (unit of analysis: one pass)
+106,970
+Possessions
+16,070
+Turnover rate (opponent wins the ball)
+7.639%
+Pass completion rate
+87.934%
+Next-pass-zone accuracy (random forest, top-1)
+0.1642 (baseline 0.0375)
+Next-pass-zone top-3 accuracy
+0.3898
+Turnover ROC-AUC (random forest)
+0.9496
+Turnover PR-AUC / F1 (random forest)
+0.5973 / 0.6145
+Turnover rate: Low / Medium / High predictability
+0.877% / 0.416% / 0.609%
+Point-biserial r (predictability vs turnover)
+-0.0154 (p = 0.0288)
+Spearman rho
+-0.0186 (p = 0.008056)
+High - Low difference (percentage points)
+-0.29, 95 percent CI [-0.613, -0.001]
+These are the exact values that appear on the poster. If an examiner asks for any number, it is here.
+
+===== PAGE 2 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 2
+Part 1 — The project in plain language
+30-second introduction
+Our project is called The Predictability Trap. Every team has a recognisable passing style, and we wanted to know a
+simple question: if a team's passing is very predictable, does it lose the ball more often? We analysed 106,970 passes from
+98 real matches in the StatsBomb Open Data, trained a random forest to predict where the next pass goes, and turned that
+model into a predictability score. Then we compared turnover rates across predictability levels. The honest answer is that
+the trap is not confirmed: the link we expected is weak and slightly negative, and we report it as preliminary.
+1-minute explanation
+We used StatsBomb Open Data: 98 matches, 45 teams, three competitions, 106,970 clean passes. The unit of analysis is
+one pass. We built three groups of features, all computed strictly before the pass: sequential (what happened just before),
+spatial (where on the pitch), and network-based (how the running passing network looks). We split the data by match, so
+the model is always tested on matches it has never seen. A random forest predicts the next pass zone with 0.1642 top-1
+accuracy against a 0.0375 majority baseline, and predicts possession loss with ROC-AUC 0.9496. We then used the
+model's confidence as a predictability score and split passes into tertiles. Turnover rates were 0.88%, 0.42% and 0.61% for
+low, medium and high predictability. The point-biserial correlation is -0.0154 with p = 0.0288, so the relationship is weak
+and slightly negative. Our hypothesis H1 is therefore not supported on this data, and the poster says so.
+3-minute poster presentation script
+Opening (0:00-0:30)
+Good morning. Our poster is 'The Predictability Trap: passing pattern predictability and turnover vulnerability in football
+using machine learning'. The idea is simple. Every football team has a recognisable passing style. Coaches repeat patterns
+because patterns work. But a pattern that an opponent can anticipate might become a liability. We asked: does more
+predictable passing actually mean more turnovers?
+Gap and base paper (0:30-1:00)
+Previous work has studied passing networks. Our base paper, Garrido and colleagues in Scientific Reports 2020, built pitch
+passing networks and measured team consistency and identifiability, that is, how much a team repeats itself and how
+distinctive it is. That is descriptive. It tells you a team is consistent, but not whether consistency is risky. Expected Pass
+Turnovers, or xPT, by Peters and colleagues in 2024, went the other way and modelled the risk of a single pass. Nobody
+had connected the two, so that is our gap: is predictability, measured out of sample, associated with turnover risk?
+Data and method (1:00-1:50)
+We used StatsBomb Open Data: 98 matches, 45 teams, three competitions and seasons, 106,970 clean passes after
+cleaning. One row is one pass. We built sequential, spatial and network features, all computed only from information
+available before the pass, so no future information leaks in. We split by match: the model is always tested on matches it
+has never seen. Two tasks: predict the next pass zone, and predict whether the pass concedes possession.
+Results (1:50-2:30)
+On next-pass-zone prediction the random forest reaches 0.1642 top-1 accuracy, against 0.0375 for the most-frequent class
+and 0.0893 for a historical transition model, and 0.3898 top-3 accuracy. On turnover prediction the same random forest
+reaches ROC-AUC 0.9496, PR-AUC 0.5973 and F1 0.6145, far above the 0.50 chance baseline. So the machinery works:
+passing is genuinely learnable and turnover risk is genuinely predictable.
+The core result (2:30-3:00)
+Now the finding we did not expect. We split passes into tertiles by their out-of-sample predictability score. Turnover rates
+were 0.88% for low predictability, 0.42% for medium and 0.61% for high. The point-biserial correlation is -0.0154 and the
+High-minus-Low difference is -0.29 percentage points with a 95 percent bootstrap interval of [-0.613, -0.001]. The
+association is weak and slightly negative. We had hypothesised a positive relationship, so we report that H1 is not
+supported. The trap is a compelling idea that this data does not confirm, and we think the most likely reason is that our
+predictability measure captures how concentrated the passing distribution is, not how exploitable it is to an opponent.
+Simulation check (3:00-3:20)
+To check that this flat relationship is not an artefact of the model, we ran a Monte Carlo simulation: 10,000 possessions per
+scenario, each pass succeeding with probability one minus k times predictability, where k is calibrated on the real data (k =
+-0.0041). Turnover rates were 0.673% for low predictability, 0.6711% for moderate and 0.6693% for high. The four
+scenarios differ by about four thousandths of a percentage point, which reproduces the flat empirical result. Forcing the
+
+===== PAGE 3 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 3
+opposite sign of k, to assume H1 holds, still moves the rate only from 0.6702% to 0.6738%. So even the hypothetical
+version of our hypothesis is a very small effect. This is a scenario analysis, not a measurement.
+
+===== PAGE 4 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 4
+Part 2 — Section-by-section guide
+Column 1, Abstract
+One paragraph: the question, the data, the method, the numbers, and the fact that they are preliminary. Read the last two
+sentences first: that is what the examiner wants to hear.
+Column 1, Literature Review
+Grouped by idea, not by paper. Three groups: passing networks (Passos, Buldú, Grund), consistency and identifiability
+(Garrido, Herrera-Diestra, Buldú 2019, Rein and Memmert), and pass difficulty and turnovers (Anzer and Bauer, Peters,
+Decroos). The last sentence names the gap.
+Column 1, Research Objectives
+The research question in the highlighted box, then three numbered objectives. RQ1 to RQ5 are listed in the project brief but
+the poster condenses them into three objectives.
+Column 1, Dataset
+Source, coverage, unit of analysis, cleaning counts, label rates, and one honest limitation: no tracking data, so we cannot
+see the players off the ball.
+Column 2, EDA
+Three figures: pass distribution on the pitch, the pitch passing network of Barcelona in match 16023, and turnover rate by
+zone. Each caption states what we observed, why it matters, and how it changed the method.
+Column 2, Feature Summary
+7 features with mean, SD, min, max and missing percentage. Every value comes from the real table. The point of the table
+is the last note: features use only the past.
+Column 3, Methodology
+The TikZ flowchart, then the two formal definitions: passing pattern predictability, and turnover vulnerability.
+Column 3, Preliminary Results
+Two tables (Task A next-pass zone, Task B turnover) and the model comparison chart. Explain that both tasks beat their
+baselines.
+Column 4, Analysis
+The core figure, the highlighted preliminary finding, what works, what does not, then the simulation and future work. Be
+honest and specific here; examiners reward that.
+
+===== PAGE 5 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 5
+Part 3 — Viva questions and answers
+53 questions, grouped by topic. Every answer matches the poster exactly.
+A. Project overview and motivation
+What is your project about?
+We study whether a football team's passing being predictable is associated with losing the ball more often. We measure
+predictability with a machine-learning model that predicts the next pass, then test that score against turnover risk.
+Bangla: আমরা দেখছি, দলের পাসিং যদি সহজেই অনুমান করা যায়, তাহলে কি বল বেশি হারায়। প্রথমে ML দিয়ে পরের পাস কোথায় যাবে তা আঁচ করি,
+তারপর সেই স্কোরের সাথে বল হারানোর সম্পর্ক দেখি।
+Why did you choose this topic?
+Because tactical consistency is usually praised, but consistency has a hidden cost that nobody quantifies. The base paper
+measures how much a team repeats itself; it never asks whether repeating is dangerous. That is a simple, testable and
+genuinely open question.
+Bangla: কৌনসিস্টেন্সি সাধারণত ভালো বলে মনে করা হয়, কিন্তু এর ঝুঁকি কেউ মাপেনি। বেস পেপারে মাপা হয়েছে দল কতটা নিজেকে repeat করে, কিন্তু
+repeat করা কি বিপজ্জনক সেটা জিজ্ঞেস করা হয়নি।
+What problem are you solving?
+We are filling a measurement gap. There is no out-of-sample measure that links how predictable a passing sequence is to
+how often the team loses possession. Without it, coaches cannot tell a harmless pattern from an exploitable one.
+Bangla: আমরা একটা measurement gap পূরণ করছি। Passing predictable কতটা আর বল হারানোর সাথে তার কোনো out-of-sample সম্পর্ক নেই।
+What is your research gap?
+Consistency literature describes style; turnover literature models a single pass. The two have never been linked. We
+connect them by using a pass-prediction model as the predictor and the turnover label as the outcome.
+Bangla: Consistency গবেষণা style বর্ণনা করে, turnover গবেষণা একটি পাসের ঝুঁকি মাপে। দুটো কখনো যুক্ত হয়নি।
+What is your research contribution?
+A method that converts a pass-prediction model into a predictability score and then tests it against turnover vulnerability
+with a match-level bootstrap, plus an honest negative result that shows the effect, if any, is very small.
+Bangla: আমরা এমন একটা পদ্ধতি দিই যা pass-prediction model থেকে একটা predictability score বানায়, তারপর সেটাকে turnover risk এর সাথে
+পরীক্ষা করে।
+What is the predictability trap?
+It is the risk that the very patterns that make a team recognisable also make it easy to press. Our data does not confirm that
+risk at the level of a single pass, so on the poster the trap is presented as an open question rather than a finding.
+Bangla: প্রতিষ্ঠিত দলের নিজস্ব pattern-ই তার দুর্বলতা হতে পারে। তবে আমাদের ডেটায় এটা প্রমাণিত হয়নি, তাই পোস্টারে এটা open question
+হিসেবে রাখা হয়েছে।
+How is your research different from the base paper?
+Garrido and colleagues compare a team's pitch networks across matches with a correlation, which measures repetition of
+structure. We build a predictive model that outputs a confidence for each individual pass, and we test that against a
+binary risk outcome. Same network family, different question and different statistics.
+Bangla: বেস পেপারে structure repeat হচ্ছে কি না তা correlation দিয়ে মাপা। আমরা প্রতিটি পাসের জন্য model এর confidence বের করি এবং তা
+risk outcome এর সাথে পরীক্ষা করি।
+Who is the target user of this work?
+Coaches and performance analysts. The practical version is a per-match indicator of how concentrated a team's passing
+was, which could flag a pattern the opponent can prepare for.
+Bangla: কোচ ও পারফরম্যান্স অ্যানালিস্ট। বাস্তবে এটা একটা indicator যা দেখায় দলের পাসিং কতটা concentrated ছিল।
+B. Data
+
+===== PAGE 6 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 6
+Why did you choose this dataset?
+StatsBomb Open Data is free, legal, documented, and has the exact fields we need: pass origin, destination, outcome,
+possession id and team. It is also the same competition the base paper used (La Liga 2018/19), so the two studies are
+directly comparable.
+Bangla: StatsBomb Open Data free, legal এবং documented। এতে আমাদের দরকারি সব field আছে, এবং এটা বেস পেপারের একই competition,
+তাই সরাসরি তুলনা যায়।
+What does each row represent?
+One pass. The final table has 106,970 rows, one per pass, with its origin and destination coordinates, the features
+computed before it, and a label saying whether the opponent won the ball as a direct result.
+Bangla: প্রতিটি row = একটি পাস।
+What competitions and seasons did you use?
+La Liga 2018/19, La Liga 2020/21 and Ligue 1 2022/23, which is three competitions and three different seasons of football,
+not one league split across a single year.
+Bangla: তিনটি competition, তিনটি season।
+How did you clean the data?
+We started from 111,126 raw pass rows. We removed 4,141 rows where the passing team did not actually hold
+possession, and 15 null passes. We found 0 duplicate rows. The result is 106,970 passes.
+Bangla: শুরুতে raw পাস ছিল, possession ছাড়া এমন rows বাদ, null pass বাদ, duplicate বাদ।
+What was the missing-value situation?
+Very little. Origins and destinations were complete for every pass we kept, so the missing column in the feature table is 0%
+for all ten features. The only missing values are in the time-since-previous-event variable at half-time boundaries,
+which we deliberately set to missing.
+Bangla: খুব কম। আমরা যে পাসগুলো রেখেছি তার origin ও destination পূর্ণ, তাই feature table এ missing সব 0%।
+What are the dataset's main limitations?
+Event data records the ball, not the players off it. We cannot measure real defensive pressure, off-ball shape or the number
+of options the receiver actually had. A second limitation is size: 98 matches is enough for the predictive task but small
+for a league-level effect.
+Bangla: Event data শুধু ball রাখে, ball ছাড়া player দের অবস্থান রাখে না। তাই সত্যিকারের pressure মাপা যায় না।
+Why use three competitions rather than one?
+So that the test set contains teams and seasons the model has never seen, which makes the evaluation honest rather than
+a within-season memorisation test.
+Bangla: যাতে test set এ model এমন team ও season দেখে না যা আগে শিখেনি।
+C. Features and definitions
+How do you define passing pattern predictability?
+It is the out-of-sample probability that the model assigns to the pitch zone the next pass goes to. A pass is scored by the
+maximum probability the model puts on any of the 50 zones. It is a concentration measure, not a proof of exploitability.
+Bangla: পরের পাস কোন zone এ যাবে তার model এর out-of-sample সম্ভাবনা। ৫০টি zone এর মধ্যে সবচেয়ে বেশি সম্ভাবনা যেখানে, সেখানে score।
+How do you define a turnover?
+A turnover is a pass after which the opponent wins the ball directly. We detect it by a change of StatsBomb possession id
+within the next three events. Shots, fouls, throw-ins and the end of a half are excluded, because in those cases the
+pass ended the attack but did not lose the ball.
+Bangla: Turnover মানে পাসের পর সরাসরি প্রতিপক্ষ বল পেয়ে গেল। StatsBomb এর possession id বদলানো ধরে ধরা হয়। Shot, foul, throw-in
+বাদ।
+
+===== PAGE 7 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 7
+Why is that not a circular definition?
+The label looks forward because it must: it is the outcome we want to predict. The features are what must not look forward,
+and every one of them is built only from passes that already happened. The predictability score is produced by a model
+that never saw the test matches.
+Bangla: Label সামনে তাকায় কারণ সেটাই predict করতে হবে। কিন্তু feature সবসময় আগের pass থেকে তৈরি, আর model test match কখনো
+দেখেনি।
+Why did you choose these features?
+Because they cover the three things that make a pass predictable: what just happened (sequential), where on the pitch it
+happened (spatial), and what the team's network looks like so far (network). The permutation importance shows the
+possession-length features dominate, which is exactly why we control for possession length.
+Bangla: তিনটি কারণে pass predictable হয়: আগে কী হয়েছিল, pitch এ কোথায় ছিল, আর তখনকার network কেমন ছিল।
+What are the network features?
+Out-degree, in-degree, network density, clustering coefficient, the Shannon entropy of the outgoing distribution from the
+current zone, and the share of the single most-used route. They are computed on the 5 by 10 pitch network, the same
+partitioning the base paper found best, and updated after each pass so only the past is used.
+Bangla: Out-degree, in-degree, density, clustering coefficient, entropy, top-route share। ৫x১০ pitch network এ compute করা হয় এবং
+প্রতি পাসের পরে update হয়, তাই শুধু past ব্যবহার হয়।
+How do you prevent data leakage?
+Three ways. Every feature uses only passes that already happened. The network is rebuilt incrementally after each pass,
+so it never contains the current or future pass. And the train and test sets are split by match, so the same match is
+never in both, and the scaler is fitted on training data only.
+Bangla: তিনটি উপায়: feature শুধু আগের pass থেকে, network প্রতি পাসের পরে update, আর train/test split match অনুযায়ী।
+How did you split the dataset?
+By match, not by pass. We used a grouped shuffle split with 75 percent of matches for training and 25 percent for testing,
+seeded at 42 for reproducibility. That gave 23,178 test passes for the turnover task and 19,998 for the pass-zone task.
+Bangla: Pass অনুযায়ী নয়, match অনুযায়ী। 75 percent match train, 25 percent test, random seed 42।
+D. Models and metrics
+What is your baseline?
+Two baselines. For classification, the most-frequent-class dummy, which scores 0.50 ROC-AUC by construction. For the
+pass task we also use a historical transition model, which simply looks up the most likely next zone from the current
+zone using training data only.
+Bangla: দুটো baseline: most-frequent class, আর historical transition model যা training data থেকে current zone থেকে next zone দেখে।
+Why did you choose a random forest?
+It handles mixed feature types, captures non-linear interactions between zone, direction and possession length without us
+specifying them, and gives permutation importance directly. It is a reasonable undergraduate choice that beats logistic
+regression on F1 and Brier score here.
+Bangla: Random forest mixed feature handle করে, non-linear interaction ধরে, আর সরাসরি importance দেয়।
+How good is the pass prediction model?
+The random forest reaches 0.1642 top-1 accuracy on 50 classes and 0.3898 top-3 accuracy, against 0.0375 for the
+majority baseline and 0.0893 for the historical transition model. Logistic regression reaches 0.1565. So the model
+learns real structure: it beats the majority class by more than four times.
+Bangla: Random forest এর top-1 accuracy, baseline এর চার গুণের বেশি।
+
+===== PAGE 8 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 8
+Why do the poster and the tables show three different test-set sizes?
+They are three different analyses on the same 24 held-out matches, not three different splits. Task A needs a next-zone
+target, so it scores 19,998 passes. Task B needs a turnover label, so it scores 23,178. The tertile analysis needs a
+pass to carry both, so it scores 20,193. Each count is the number of passes that could actually enter that analysis.
+Bangla: তিনটা আলাদা test set নয়, একই ২৪টা held-out match থেকে তিনটা আলাদা analysis। প্রতিটায় যেটা দরকার সেটা থাকা pass গুলো গোনা
+হয়েছে।
+Which metric did you use for turnover prediction and why?
+ROC-AUC as the main ranking metric because it is threshold independent and comparable across class imbalance, plus
+PR-AUC because with only 7.639% positives PR-AUC is more informative than accuracy. F1 and Brier score show the
+precision-recall trade-off. Accuracy alone would be misleading here, since always predicting 'no turnover' already gives
+about 92% accuracy.
+Bangla: ROC-AUC প্রধান, কারণ threshold independent। আর PR-AUC, কারণ positive class ছোট। Accuracy এখানে misleading।
+How good is the turnover model?
+ROC-AUC 0.9496, PR-AUC 0.5973, F1 0.6145 and Brier score 0.072 for the random forest. Logistic regression reaches
+ROC-AUC 0.9498 but F1 0.5377. The chance baseline is 0.50 ROC-AUC. So the risk signal is strong.
+Bangla: ROC-AUC 0.95 থেকে বেশি, chance 0.50। ঝুঁকির signal শক্তিশালী।
+Which model is 'proposed'?
+We present the random forest as the proposed model because it gives the best F1, PR-AUC and Brier score, and because
+its permutation importance is interpretable. We state openly that logistic regression is marginally higher on ROC-AUC,
+and that the gap is far too small to call a winner.
+Bangla: Random forest কে proposed ধরা হয়েছে কারণ F1, PR-AUC, Brier সবচেয়ে ভালো। Logistic regression ROC-AUC এ সামান্য এগিয়ে, তাই
+সেটাও সৎভাবে বলা আছে।
+What is the biggest weakness of the results?
+The effect we set out to find is negligible. An r of -0.0154 and a -0.29 percentage point difference are, in football terms,
+nothing. The predictive models work well, but the hypothesis is not supported.
+Bangla: আমাদের hypothesis যে effect দেখিয়েছে সেটা practically নগণ্য। Predictive model ভালো কাজ করে, কিন্তু hypothesis support হয়নি।
+E. Results and the core relationship
+What do the preliminary results show?
+That both predictive tasks work, and that the relationship we hypothesised is weak and slightly negative. Turnover rates by
+predictability tertile were 0.877%, 0.416% and 0.609%. Point-biserial r = -0.0154, p = 0.0288.
+Bangla: দুটোই predictive task ঠিক কাজ করে। কিন্তু hypothesis অনুযায়ী relationship খুব দুর্বল এবং সামান্য negative।
+What does Figure 1 demonstrate?
+That passing volume concentrates in the central and advanced thirds of the pitch. This is why turnover risk has to be
+controlled for location: the risk is not spread evenly.
+Bangla: Passing volume মাঝখান ও attack অংশে বেশি। তাই risk location অনুযায়ী control করতে হয়।
+What does Figure 2 demonstrate?
+The pitch passing network of Barcelona in match 16023, built exactly as in the base paper. It shows the network
+concentrating on a few corridors, which is the visual form of predictability.
+Bangla: Barcelona এর pitch passing network, মাত্র কয়েকটি corridor এ কেন্দ্রীভূত। এটাই predictability এর চোখে দেখা রূপ।
+What does Figure 3 demonstrate?
+The core result. Turnover rate by pitch zone, showing that risk varies by location and that the deepest zones are the most
+dangerous. It establishes the spatial confound that our predictability analysis must control for.
+Bangla: Zone অনুযায়ী turnover rate, যা দেখায় risk সব জায়গায় সমান নয়।
+
+===== PAGE 9 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 9
+What does Figure 4 demonstrate?
+The core figure: turnover rate across predictability tertiles with the score distribution and cut points. Low predictability has a
+turnover rate of 0.88%, high of 0.61%. The ordering is not monotone in the direction we predicted.
+Bangla: Predictability tertile অনুযায়ী turnover rate। Low তে 0.88%, high তে 0.61%, এবং expected direction এ monotone নয়।
+What does Figure 5 demonstrate?
+The correlation of each feature with the turnover label, which shows that the possession-length features dominate and that
+spatial features matter. This is the evidence for our choice of controls.
+Bangla: Feature ও turnover label এর correlation, যা দেখায় possession length সবচেয়ে গুরুত্বপূর্ণ।
+What does Figure 6 demonstrate?
+Team-level predictability against turnover rate for the teams with at least 300 passes. It shows how much variation exists
+between teams, which is what makes a team-level study possible at all.
+Bangla: দল ভিত্তিক predictability ও turnover rate, কমপক্ষে ৩০০ পাস থাকা দলের জন্য।
+What does Figure 7 demonstrate?
+The model comparison. Both learned models are far above the chance baseline of 0.50, and the random forest has the
+best F1, PR-AUC and Brier score.
+Bangla: Model comparison। দুটো model ই chance baseline 0.50 এর অনেক উপরে।
+What does Figure 8 demonstrate?
+The Monte-Carlo scenarios. Calibrated on the real data, all four scenarios land within about 0.68% turnover of each other,
+and the H1 counterfactual shows what a positive relationship would have produced. It shows our data cannot
+discriminate between the two directions.
+Bangla: Monte-Carlo scenario। Calibrated অবস্থায় সব scenario প্রায় একই turnover rate এ পড়ে, আর counterfactual দেখায় positive
+relationship কেমন হতো।
+Can you claim predictability causes turnovers?
+No. This is observational event data with no intervention, so we can only report an association. We also note alternative
+explanations: a team that is losing the ball a lot may play more cautiously and therefore more predictably, which would
+produce a negative relationship, and a team with more options may be both less predictable and less turnover-prone.
+Bangla: না। এটি observational data, তাই শুধু association বলা যায়, causation না। Alternative explanation: যে দল বেশি বল হারায় সে বেশি
+সাবধানে খেলে, ফলে বেশি predictable হয়।
+Why might predictable passing increase vulnerability?
+If an opponent can learn where the ball will go, they can position a press or intercept in advance. That is the mechanism
+our hypothesis proposes. We found no evidence for it in this data.
+Bangla: প্রতিপক্ষ যদি আগেই বুঝতে পারে বল কোথায় যাবে, তাহলে আগেই press বা intercept করতে পারে। এটাই আমাদের hypothesis, কিন্তু ডেটায়
+প্রমাণ পাইনি।
+Can predictable passing also be beneficial?
+Yes, and this is a real limitation of our framing. Consistency is how teams coordinate, and the base paper itself notes that
+identifiability does not predict performance: the team with the highest match identifiability won only 44% of the time. A
+predictable pattern is not automatically a bad pattern.
+Bangla: হ্যাঁ। Consistency দিয়ে দল coordinate করে, এবং base paper-এও বলা আছে identifiability performance predict করে না। তাই
+predictable মানে খারাপ নয়।
+F. Simulation, limitations and future work
+What is the simulation for?
+To explore what would happen under different predictability levels, given explicit assumptions. It is a scenario analysis, not
+a measurement, and we label it as such on the poster.
+Bangla: বিভিন্ন predictability level এ কী হতো তা দেখার জন্য, স্পষ্ট assumption সহ। এটা পরিমাপ নয়, scenario analysis।
+
+===== PAGE 10 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 10
+How was the simulation calibrated?
+The base turnover probability per pass (0.63%) and the reference predictability (0.100) come from the real data, and the
+sensitivity is taken from the observed association. We ran 10,000 simulated possessions per scenario with a fixed
+seed.
+Bangla: Base turnover probability ও reference predictability real data থেকে, sensitivity observed association থেকে। প্রতি scenario
+১০,০০০ possession।
+What are the simulation's assumptions?
+That a possession is a chain of passes; that at each pass the ball is retained with probability one minus the turnover
+probability; that turnover probability is proportional to predictability relative to the reference level; and that possessions
+last at most 12 passes. These are simplifications, and the poster says so.
+Bangla: Possession = pass এর chain, প্রতি pass এ ball ধরে রাখার সম্ভাবনা, turnover probability predictability এর সাথে সমানুপাতিক,
+সর্বোচ্চ ১২ pass।
+Why do all the simulation scenarios give similar numbers?
+Because the empirical sensitivity is very close to zero. The observed High-minus-Low difference is only -0.29 percentage
+points, so the simulated rates differ in the third decimal place. That is the honest consequence of the data, not a
+modelling shortcut.
+Bangla: কারণ empirical sensitivity প্রায় শূন্য। তাই simulated rate তিন দশমিক পর্যন্তই আলাদা।
+Is the H1 counterfactual a real result?
+No. It is a labelled hypothetical showing what a positive relationship would have produced. We show it precisely so that
+readers can see our data cannot tell the two apart, and so that we do not appear to be hiding a disconfirmation.
+Bangla: না। এটা labelled hypothetical, শুধু দেখানোর জন্য যে positive relationship কেমন হতো। আমাদের data দুটো আলাদা করতে পারে না।
+What are the main limitations?
+Four. The effect is negligible. Our predictability measure may be too coarse, since it captures concentration rather than
+exploitability. Event data cannot show real pressure or off-ball shape. And 98 matches across three seasons is small
+for a league-level effect.
+Bangla: চারটি: effect negligible, predictability measure অনেক coarse, event data এ real pressure দেখা যায় না, আর ৯৮ ম্যাচ league-level
+effect এর জন্য কম।
+What will you improve in the final presentation?
+The first thing is a sharper predictability measure: the exact probability of each route and an opponent-exploitable entropy,
+rather than the maximum class probability. We will judge it by whether the bootstrap interval widens beyond the current
+[-0.613, -0.001] percentage point range on the same test set.
+Bangla: প্রথমে নির্দিষ্ট route এর exact probability আর opponent-exploitable entropy। পরে bootstrap interval কি widen করে তা দেখব।
+How can coaches benefit from this project?
+Even though the risk link is weak, two things transfer: a per-match measure of how concentrated the passing was, and a
+turnover-risk model that reaches ROC-AUC 0.9496. A coach can use the first to check whether a pattern has become
+too rigid, and the second to review which situations repeatedly end in a loss of the ball.
+Bangla: দুটো জিনিসই কাজে লাগবে: passing কতটা rigid হয়ে গেছে তার measure, আর ROC-AUC 0.9496 এর turnover risk model।
+How can scouts benefit?
+Less directly, but the team-level predictability ranking shows which sides build their play around a small number of routes.
+A scout can use that to plan how an opponent in possession will look in advance.
+Bangla: দল ভিত্তিক predictability ranking দেখায় কোন দল অল্প কয়েকটি route এর উপর ভরসা করে। Scout ঐভাবেই opponent এর plan করতে
+পারে।
+What is the single strongest limitation to name to an examiner?
+That our predictability score measures concentration, not exploitability. A defence needs to know which route is coming,
+not merely that one route dominates. That single design choice most plausibly explains the negligible effect.
+Bangla: আমাদের score concentration মাপে, exploitability নয়। এই একটা design choice ই negligible effect এর সবচেয়ে সম্ভাব্য কারণ।
+
+===== PAGE 11 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 11
+What would make you reject your own hypothesis entirely?
+A larger, tracking-data-based study where the association is still negligible after controlling for score state, opponent
+strength and pressure. We would then conclude that predictability is simply not a meaningful risk factor, which is a
+legitimate scientific outcome.
+Bangla: Tracking data সহ বড় study তে association এখনও negligible থাকলে আমরা বলব predictability আসলে risk factor নয়।
+
+===== PAGE 12 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 12
+Part 4 — Banglish glossary
+Term
+Bangla explanation
+Predictability
+কতটা সহজে অনুমান করা যায়। এখানে: model কতটা confident পরের পাস কোথায় যাবে।
+Turnover
+বল হারানো, প্রতিপক্ষ বল পেয়ে গেল।
+Possession
+একটা সময়ে একটা দলের বলের নিয়ন্ত্রণ।
+Pitch passing network
+Pitch কে ছোট ঘরে ভাগ করে, প্রতিটি ঘরকে node ধরে এবং pass কে link ধরে গড়া network।
+Consistency
+দল নিজের মতো repeat করে কি না।
+Identifiability
+দলের pattern অন্য দলের থেকে কতটা আলাদা।
+Entropy
+তথ্যের অনিশ্চয়তা। বেশি entropy মানে কম predictable।
+Out-of-sample
+Model যে data কখনো train এ দেখেনি, তাতে test।
+Data leakage
+যখন future তথ্য ঢুকে যায় feature এ, ফলে result মিথ্যা দেখায়।
+Baseline
+সবচেয়ে সহজ method, যার চেয়ে আমাদের method ভালো কি না তা মাপার জন্য।
+ROC-AUC
+Chance 0.5, perfect 1.0। Model কতটা ভালো rank করে তার measure।
+PR-AUC
+Positive class খুব কম হলে accuracy এর চেয়ে এটি বেশি কার্যকর।
+Bootstrap
+ডেটা বারবার resample করে confidence interval বের করার পদ্ধতি।
+Tertile
+তিন ভাগে ভাগ করা; আমরা predictability অনুযায়ী pass তিন ভাগে ভাগ করেছি।
+Monte Carlo simulation
+Random জেনারেশন দিয়ে অনেকবার পরীক্ষা করে simulation।
+Confound
+এমন একটা variable যেটা দুই জিনিসের মধ্যে ভুল সম্পর্ক তৈরি করে।
+Point-biserial correlation
+একটা binary আর একটা continuous variable এর মধ্যে সম্পর্ক।

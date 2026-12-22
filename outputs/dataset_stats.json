@@ -1,0 +1,26 @@
+{
+  "raw_rows": 111126,
+  "duplicate_rows_removed": 0,
+  "rows_without_origin_removed": 0,
+  "rows_without_destination_removed": 0,
+  "rows_outside_pitch_removed": 0,
+  "rows_outside_own_possession_removed": 4141,
+  "rows_with_null_pass_removed": 15,
+  "final_rows": 106970,
+  "matches": 98,
+  "teams": 45,
+  "possessions": 16070,
+  "competitions": [
+    "La Liga",
+    "Ligue 1"
+  ],
+  "seasons": [
+    "2018/2019",
+    "2020/2021",
+    "2022/2023"
+  ],
+  "raw_event_files": 98,
+  "turnover_rate_pct": 7.639,
+  "possession_loss_rate_pct": 10.163,
+  "pass_completion_rate_pct": 87.934
+}

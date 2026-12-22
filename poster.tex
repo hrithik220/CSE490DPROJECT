@@ -1,0 +1,469 @@
+% ======================================================================
+%  CSE490D POSTER -- The Predictability Trap
+%  BRAC University, Department of Computer Science and Engineering
+%  Course: CSE490D -- Introduction to Football Data and Analytics
+%
+%  The design lives in researchposter.cls (the official course template).
+%  Only the content is replaced; the class, the four-column grid, the
+%  page size (48in x 24in), the BRAC University branding and the
+%  QR-code block are unchanged.  References use the template's own
+%  footer band (\references), which spans two of the four column units.
+%
+%  Every number below comes from the project result files:
+%    outputs/dataset_stats.json          -> dataset sizes and rates
+%    outputs/experimental_results.csv    -> Task A and Task B metrics
+%    outputs/relationship_summary.json   -> tertiles, correlations, CI
+%    outputs/simulation_results.csv      -> Monte-Carlo scenarios
+%    outputs/passes_featured.parquet     -> feature descriptive stats
+%
+%  Replace [TEAM MEMBER 1] ... with the real names and IDs before
+%  submission, and [REPOSITORY URL] with the project repository.
+% ======================================================================
+% The template class ships its own worked example, which overflows a
+% 48x24in page by roughly 2.5x at textscale=1: the class is designed for
+% A0 and expects the student to choose a text scale that fits the
+% commissioned sheet.  At this scale the body text is 16.0pt, which stays
+% legible at the 1.5-2m reading distance of a 48x24in poster.
+\documentclass[width=48in,height=24in,columns=4,header=band,textscale=0.58]{researchposter}
+
+% The official class does not load multicol.  We need it only to set the
+% reference list in two sub-columns inside the template's footer band, so
+% that the band stays shallow and leaves vertical room for the four
+% text columns.  No template layout is changed by this.
+\RequirePackage{multicol}
+
+% ----------------------------------------------------------------------
+% Citation style.
+%
+% researchposter.cls defines a user macro named literally \csname, which
+% shadows LaTeX's \csname primitive.  LaTeX's stock \@citex looks citation
+% keys up with \csname b@<key>\endcsname, so \cite{} fails with
+% "Missing \endcsname inserted" inside this class.
+%
+% Rather than patch the official class file, the bibliography is numbered
+% manually: the in-text markers below are the entry numbers, and the same
+% numbers label the reference list in the \references{} footer band.  Keep
+% the two in step when editing.
+% ----------------------------------------------------------------------
+
+% ---- Colours ---------------------------------------------------------
+\definecolor{accent}{RGB}{0,111,148}    % title band, sub-headings, boxes
+\definecolor{second}{RGB}{194,80,12}    % our own result, takeaways
+\colorlet{headingrule}{accent}          % line under section headings
+
+% ---- Title band ------------------------------------------------------
+%
+% >>> SUBMISSION STEP 1 of 1: fill in the four blocks below. <<<
+% Everything else in this poster is final. These are the only values that
+% cannot be derived from the project files, because they describe the
+% people and the hosting location rather than the research.
+%
+%   TEAM MEMBER 1 .. 4 : "Name (Student ID)"
+%   REPOSITORY URL      : the https:// link the QR code should point at
+%                          (a GitHub repository, or the Overleaf project)
+%
+% The same two values appear once each in the author line and once each in
+% the footer contact block, and both are filled from the definitions below,
+% so a value only ever has to be edited in one place.
+%
+\newcommand{\TeamMemberOne}{[TEAM MEMBER 1]}
+\newcommand{\TeamMemberTwo}{[TEAM MEMBER 2]}
+\newcommand{\TeamMemberThree}{[TEAM MEMBER 3]}
+\newcommand{\TeamMemberFour}{[TEAM MEMBER 4]}
+% The QR code is written directly rather than through a macro: the official
+% class stores this field with \csname, which mangles a value that arrives
+% through another macro. A literal argument keeps the URL byte-exact, so the
+% generated QR code actually resolves. Escape underscores as \_.
+\newcommand{\RepositoryURL}{https://github.com/REPLACE-ME/cse490d-predictability-trap}
+% <<< end of submission step 1 <<<
+
+\title{The Predictability Trap: Passing Pattern Predictability and Turnover\\
+Vulnerability in Football Using Machine Learning}
+\course{CSE490D: Introduction to Football Data and Analytics}
+\author{\TeamMemberOne{} \and \TeamMemberTwo{} \and \TeamMemberThree{} \and \TeamMemberFour{}}
+\institute{Department of Computer Science and Engineering, BRAC University}
+\subtitle{Poster Presentation: Tuesday, 22 December 2026}
+
+\logoleft{bracu_logo.pdf}
+% On the right: a second logo, or a QR code if \logoright stays empty.
+% The QR code is generated from the repository URL above.
+\logoright{}
+% Literal argument on purpose -- see the note above \RepositoryURL. Keep this
+% line in sync with \RepositoryURL when filling in the real repository.
+\qrlink{https://github.com/REPLACE-ME/cse490d-predictability-trap}
+\qrcaption{Scan for code}
+
+% ---- Acknowledgements and contact, in the template's footer band -------
+% The official class gives the footer band four units: two for the
+% references and one each for acknowledgements and contact.  Filling the
+% latter two keeps the band shallow, which gives the four text columns
+% more vertical room.
+\acknowledgements{%
+We thank Prof.~Md.~Abdus Salam Uzzaman and the Department of Computer
+Science and Engineering, BRAC University, for the CSE490D framework and the
+official poster template. Our thanks also go to StatsBomb for releasing the
+open event data under CC BY-NC-SA 4.0, and to the many readers whose
+questions shaped the direction of this study.}
+\contact{%
+\textbf{Data, code and full results}\\[2pt]
+\texttt{\RepositoryURL}\\[4pt]
+\textbf{Data use}\\StatsBomb Open Data, CC BY-NC-SA 4.0.\\[4pt]
+\textbf{Poster presented}\\CSE490D --- Introduction to Football Data and
+Analytics\\BRAC University, 22 December 2026.}
+
+% ---- References, in the template's footer band ------------------------
+% The official class places the references in a half-width slot of the
+% footer band, at \footnotesize.  Ten IEEE entries at that width wrap to
+% three lines each and the band grows to about 7 inches, which starves
+% the four columns above.  We therefore set the entries in two
+% sub-columns at \scriptsize: same content, same band, less height.
+% The full reference list with DOIs and URLs is supplied separately in
+% References.txt and Verified_References.bib (both in the archive).
+\references{%
+\scriptsize
+\begin{multicols}{2}
+\noindent [1] D. Garrido, D. R. Antequera, J. Busquets, R. L\'opez del Campo, R. Resta Serra, S. J. Vielcazat, and J. M. Buld\'u, ``Consistency and identifiability of football teams: a network science perspective,'' \textit{Scientific Reports}, vol. 10, art. 19735, 2020.
+
+\noindent [2] J. M. Buld\'u, J. Busquets, J. H. Mart\'inez, et al., ``Using network science to analyse football passing networks: dynamics, space, time, and the multilayer nature of the game,'' \textit{Frontiers in Psychology}, vol. 9, art. 1900, 2018.
+
+\noindent [3] P. Passos, K. Davids, D. Ara\'ujo, N. Paz, J. Mingue\'ens, and J. Mendes, ``Networks as a novel tool for studying team ball sports as complex social systems,'' \textit{Journal of Science and Medicine in Sport}, vol. 14, no. 2, pp. 170--176, 2011.
+
+\noindent [4] T. U. Grund, ``Network structure and team performance: the case of English Premier League soccer teams,'' \textit{Social Networks}, vol. 34, no. 4, pp. 682--690, 2012.
+
+\noindent [5] J. L. Herrera-Diestra, I. Echegoyen, J. H. Mart\'inez, et al., ``Pitch networks reveal organizational and spatial patterns of Guardiola's F.C. Barcelona,'' \textit{Chaos, Solitons \& Fractals}, vol. 138, art. 109934, 2020.
+
+\noindent [6] J. M. Buld\'u, J. Busquets, I. Echegoyen, and F. Seirullo, ``Defining a historic football team: using network science to analyze Guardiola's F.C. Barcelona,'' \textit{Scientific Reports}, vol. 9, art. 13602, 2019.
+
+\noindent [7] R. Rein and D. Memmert, ``Big data and tactical analysis in elite soccer: future challenges and opportunities for sports science,'' \textit{SpringerPlus}, vol. 5, art. 1410, 2016.
+
+\noindent [8] T. Decroos, J. Van Haaren, and J. Davis, ``Automatic discovery of tactics in spatio-temporal soccer match data,'' in \textit{Proc. 24th ACM SIGKDD Int. Conf. on Knowledge Discovery and Data Mining}, 2018, pp. 223--232.
+
+\noindent [9] G. Anzer and P. Bauer, ``Expected passes: determining the difficulty of a pass in football (soccer) using spatio-temporal data,'' \textit{Data Mining and Knowledge Discovery}, vol. 36, no. 1, pp. 295--317, 2022.
+
+\noindent [10] A. J. Peters, N. Parmar, M. Davies, et al., ``Expected pass turnovers (xPT) --- a model to analyse turnovers from passing events in football,'' \textit{Journal of Sports Sciences}, vol. 42, no. 11, pp. 1002--1010, 2024.
+\end{multicols}
+}
+
+% ======================================================================
+\begin{document}
+\maketitle
+
+\begin{postercolumns}
+
+% ------------------------------------------------------------------
+% COLUMN 1 -- framing, literature, objectives, data
+% ------------------------------------------------------------------
+\begin{pcolumn}
+
+\section{Abstract}
+\textbf{A predictable team is not necessarily a safe team.} We test whether
+passing an opponent can anticipate also means losing the ball more often. On
+\textbf{106{,}970 passes} from \textbf{98 real matches} (La Liga 2018/19 and
+2020/21, Ligue 1 2022/23) in StatsBomb Open Data we build sequential,
+spatial and network features and train a random forest to predict the next
+pass destination zone \emph{out of sample}, using that model's probability
+as each pass's \emph{predictability score}. The pass model reaches
+\textbf{16.4\% top-1 / 39.0\% top-3} against a 3.8\% majority baseline and
+turnover is highly predictable (ROC-AUC \textbf{0.950}), but predictability
+and turnover are \emph{uncorrelated} ($r=-0.015$): \textbf{H1 is not
+supported}. Preliminary results.
+
+\section{Literature Review}
+\textbf{Networks as tactical fingerprints.} Passos \emph{et al.}~[3]
+showed team-ball sports behave as complex social systems; Buld\'u \emph{et
+al.}~[2] that football networks are spatial, temporal and
+multilayer; Grund~[4] linked network structure to league
+performance, but with aggregates only.
+
+\textbf{Consistency and identifiability.} Garrido \emph{et al.}~[1]
+(our base paper) built multi-scale pitch networks and defined
+\emph{consistency} (how similar a team's networks are across matches) and
+\emph{identifiability} (consistency minus similarity to rivals);
+Herrera-Diestra \emph{et al.}~[5] and Buld\'u \emph{et al.}~[6]
+applied this to Guardiola's Barcelona.
+
+\textbf{Pass difficulty and turnovers.} Anzer and Bauer~[9]
+quantified pass difficulty and Peters \emph{et al.}~[10] proposed
+Expected Pass Turnovers (xPT); Decroos \emph{et al.}~[8]
+discovered tactics automatically. But consistency measures whether a team
+\emph{repeats} itself, not whether that repetition is \emph{risk}: no study
+asks whether out-of-sample predictability of a passing sequence is
+associated with how often the team loses the ball. This project links the
+two.
+
+\begin{highlight}[Research question and objectives]
+\textbf{Does higher passing pattern predictability correspond to greater
+turnover vulnerability in football?} \emph{RQ1--RQ2}: quantify how
+predictable the next pass is from sequential, spatial and network features.
+\emph{RQ3--RQ4}: test whether more predictable sequences lose the ball more
+often, controlling for zone, pass length, direction and possession length.
+\emph{RQ5}: compare against most-frequent-class and historical-transition
+baselines. $H_1$: predictability is positively associated with turnover
+vulnerability; $H_0$: no association.
+\end{highlight}
+
+\section{Dataset}
+\begin{itemize}
+  \item \textbf{Source:} StatsBomb Open Data
+        (\texttt{github.com/statsbomb/open-data}, CC BY-NC-SA 4.0).
+  \item \textbf{Coverage:} 98 matches, 45 teams --- La Liga 2018/19 (34
+        matches, 20 teams), La Liga 2020/21 (35, 19), Ligue 1 2022/23 (29,
+        21). La Liga 2018/19 is the base paper's competition, so the studies
+        are directly comparable.
+  \item \textbf{One row is:} one pass. Final table: 106{,}970 passes in
+        16{,}070 possessions. Cleaning: 111{,}126 raw rows $\rightarrow$
+        106{,}970 (4{,}141 removed where the passing team did not hold
+        possession, 15 null-pass rows, 0 duplicates, 0 missing origins).
+  \item \textbf{Labels:} 7.64\% turnovers, 10.16\% possession ends, 87.93\%
+        completed. Event data records the ball only, so pressure is
+        approximated from the stream, not measured from tracking data.
+\end{itemize}
+
+\end{pcolumn}
+
+% ------------------------------------------------------------------
+% COLUMN 2 -- EDA
+% ------------------------------------------------------------------
+\begin{pcolumn}
+
+\section{Exploratory Data Analysis}
+
+\begin{figure}
+  \includegraphics[width=0.56\linewidth]{figures/fig2_pitch_network.pdf}
+  \caption{The $5\times10$ pitch passing network of Barcelona in match 16023,
+  built exactly as in the base paper~[1]: nodes are pitch regions, links are
+  pass counts. \textbf{Why it matters:} the network concentrates on a few
+  corridors --- the visual form of the predictability we quantify.}
+\end{figure}
+
+\begin{figure}
+  \includegraphics[width=0.64\linewidth]{figures/fig4_turnover_by_zone.pdf}
+  \caption{Turnover rate by pitch zone. Risk is not uniform: the deepest zones
+  are most dangerous and the rate declines towards the halfway line.
+  \textbf{Why it matters:} this is the confound a naive
+  predictability--turnover comparison would pick up, so zone is a feature
+  and a control.}
+\end{figure}
+
+\section{Feature Summary}
+Features use only information available \emph{before} the pass, so no future
+information leaks into the model.
+
+\begin{table}
+  \caption{Descriptive statistics of the modelling features
+  ($n=106{,}970$ passes). Distances in metres.}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+    \toprule
+    Feature & Mean & SD & Min & Max & Miss. \\
+    \midrule
+    Zone transition prob. & 0.098 & 0.165 & 0.000 & 1.000 & 0\% \\
+    Same-zone repeat count & 8.68 & 8.36 & 0.00 & 71.00 & 0\% \\
+    Pass distance (m) & 18.86 & 12.31 & 0.10 & 115.56 & 0\% \\
+    Forward progress (m) & 4.17 & 14.95 & $-56.90$ & 109.20 & 0\% \\
+    Pass no.\ in possession & 7.48 & 7.40 & 1.00 & 79.00 & 0\% \\
+    Network entropy & 2.375 & 1.039 & 0.000 & 4.638 & 0\% \\
+    Top-route share & 0.311 & 0.205 & 0.000 & 1.000 & 0\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Key EDA Observations}
+\begin{itemize}
+  \item \textbf{Passing is spatially concentrated} and \textbf{networks are
+        sparse and repetitive}: mean clustering coefficient 0.281 and mean
+        top-route share 0.311, so a typical team repeatedly uses a small set
+        of routes --- the structural reason passing can be predictable at
+        all.
+  \item \textbf{Transition probabilities start near zero} (mean 0.098),
+        because each zone pair is unseen early in a match; only history
+        strictly before the pass is used, so this is honest out-of-sample
+        information.
+  \item \textbf{Risk varies by zone} (Figure 2), which is why zone, pass
+        length and direction enter the turnover model as controls.
+\end{itemize}\end{pcolumn}
+
+% ------------------------------------------------------------------
+% COLUMN 3 -- methodology and results
+% ------------------------------------------------------------------
+\begin{pcolumn}
+
+\section{Proposed Methodology}
+
+\begin{figure}
+  % The pipeline is laid out as two vertical halves side by side so that
+  % the diagram stays short enough for the column.  The y unit is large
+  % enough that consecutive blocks never overlap.
+  \begin{tikzpicture}[x=.0088\linewidth, y=1.02\pu]
+    % ---- left half: data and features -------------------------------
+    % The three feature families are stacked rather than placed side by
+    % side, because their labels are wider than the column would allow.
+    \node[block]     (in)   at (22,0)     {StatsBomb event data};
+    \node[block]     (dec)  at (22,-11)   {Cleaning and possession segmentation};
+    \node[block]     (p1)   at (22,-22)   {Sequential features};
+    \node[block]     (p2)   at (22,-33)   {Spatial features};
+    \node[block]     (p3)   at (22,-44)   {Network features};
+    \node[block]     (feat) at (22,-55)   {Feature table, 106{,}970 passes};
+    \node[block]     (split) at (22,-66)  {Match-level train/test split};
+    % ---- right half: modelling and analysis -------------------------
+    \node[key block] (score) at (80,-11)  {Predictability score};
+    \node[key block] (turn) at (80,-23)   {Turnover vulnerability analysis};
+    \node[block]     (out)  at (80,-35)   {Statistical test and simulation};
+    \node[block]     (res)  at (80,-46)   {Tertile analysis and bootstrap};
+    \node[block]     (sim)  at (80,-57)   {Monte-Carlo simulation};
+    % ---- edges -------------------------------------------------------
+    \draw[flow] (in) -- (dec);
+    \draw[flow] (dec) -- (p1);
+    \draw[flow] (p1) -- (p2);
+    \draw[flow] (p2) -- (p3);
+    \draw[flow] (p3) -- (feat);
+    \draw[flow] (feat) -- (split);
+    \draw[flow] (split.east) -- ++(14,0) |- (score.west);
+    \draw[flow] (score) -- (turn);
+    \draw[flow] (turn) -- (out);
+    \draw[flow] (out) -- (res);
+    \draw[flow] (res) -- (sim);
+  \end{tikzpicture}
+  \caption{The research pipeline. The two coloured blocks are this project's
+  contribution: turning a pass-prediction model into a predictability score,
+  and testing that score against turnover risk.}
+\end{figure}
+
+\textbf{Definitions.}
+\textit{Passing pattern predictability} is the out-of-sample probability the
+model assigns to the zone the next pass goes to; a pass is scored by its
+maximum predicted probability over the 50 zones.
+\textit{Turnover vulnerability} is the opponent winning the ball directly as
+a result of the pass, detected by a change of StatsBomb possession id to the
+other team within the next three events; shots, fouls and restarts are
+excluded.
+
+\begin{table}
+  \caption{Model comparison. \textbf{Task A} --- predicting the next pass
+  zone (50 classes) on 19{,}998 unseen-match passes. \textbf{Task B} ---
+  predicting possession loss on 23{,}178 unseen-match passes (7.6\%
+  positive class).}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+    \toprule
+    \textbf{Task A} model & Top-1 & Top-3 & Log loss & Brier \\
+    \midrule
+    Most-frequent class & 0.038 & 0.049 & 34.692 & 1.925 \\
+    Historical transition & 0.089 & 0.240 & 4.946 & 0.976 \\
+    Logistic regression & 0.157 & 0.386 & \textbf{2.876} & \textbf{0.918} \\
+    \textbf{Proposed: Random forest} & \textbf{0.164} & \textbf{0.390} & 2.964 & 0.924 \\
+    \midrule
+    \textbf{Task B} model & ROC-AUC & PR-AUC & F1 & Brier \\
+    \midrule
+    Most-frequent class & 0.500 & 0.075 & 0.000 & 0.075 \\
+    Logistic regression & \textbf{0.950} & 0.562 & 0.538 & 0.089 \\
+    \textbf{Proposed: Random forest} & 0.950 & \textbf{0.597} & \textbf{0.615} & \textbf{0.072} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\section{Simulation}
+A vectorised Monte Carlo simulator runs 10{,}000 possessions per scenario
+with an independent seed per bootstrap replicate. Each pass succeeds with
+probability $p=1-k\cdot\text{predictability}$, with $k$ calibrated on the
+data --- a \emph{scenario analysis}, not a measurement.
+
+\begin{table}
+  \caption{Monte-Carlo scenarios. $k$ is calibrated on the real data; the
+  counterfactual row flips its sign to test $H_1$.}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+    \toprule
+    Scenario & Predict. & $k$ & Turnover (\%) \\
+    \midrule
+    A. Low predictability      & 0.068 & $-0.0041$ & 0.673 \\
+    B. Moderate predictability & 0.101 & $-0.0041$ & 0.671 \\
+    C. High predictability     & 0.151 & $-0.0041$ & 0.669 \\
+    D. Adaptive passing        & 0.151 & $-0.0041$ & 0.669 \\
+    \textit{Cf. $H_1$ ($k>0$), Low--High} & 0.068--0.151 & $0.0041$ & 0.670--0.674 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+With the calibrated (near-zero, slightly negative) $k$ the four scenarios
+differ by only 0.004 percentage points, faithfully reproducing the flat
+empirical relationship. Even assuming $H_1$ and setting $k>0$, the induced
+effect is of the same tiny magnitude (0.670\% $\rightarrow$ 0.674\%).\end{pcolumn}
+
+% ------------------------------------------------------------------
+% COLUMN 4 -- core analysis, simulation, discussion
+% ------------------------------------------------------------------
+\begin{pcolumn}
+
+\section{Core Analysis: Predictability vs. Turnover}
+\begin{figure}
+  \includegraphics[width=0.36\linewidth]{figures/fig3_predictability_turnover.pdf}
+  \caption{The core result. Passes split into tertiles by out-of-sample
+  predictability score; the right panel shows the score distribution and cut
+  points. \textbf{Turnover rates:} Low 0.877\%, Medium 0.416\%, High
+  0.609\%.}
+\end{figure}
+
+\begin{table}
+    \caption{Turnover rate by predictability tertile. The 20{,}193 test-set
+  passes from the 24 held-out matches are split into tertiles by the
+  out-of-sample predictability score (cut points 0.0879 and 0.1159), with a
+  match-level bootstrap over those matches. It differs from Table 2 because a
+  pass needs both a next-zone target and a turnover label here.}
+  \small
+  \begin{tabularx}{\linewidth}{@{}XrrXrr@{}}
+    \toprule
+    Tertile & $n$ & Turnover & Statistic & Value & $p$ \\
+    \midrule
+    Low    & 6{,}731 & 0.877\% & Point-biserial $r$ & $-0.0154$ & 0.0288 \\
+    Medium & 6{,}731 & 0.416\% & Spearman $\rho$ & $-0.0186$ & 0.0081 \\
+    High   & 6{,}731 & 0.609\% & High $-$ Low (pp) & $-0.29$ & --- \\
+    \midrule
+    \multicolumn{6}{@{}l}{95\% match-bootstrap CI, High$-$Low gap:
+      $[-0.613,\ {-0.001}]$ pp} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{highlight}[Preliminary finding]
+The relationship we set out to test is \emph{not} confirmed. The association
+is weak and slightly \emph{negative}: the high-predictability tertile loses
+the ball \textbf{0.29 percentage points less} often than the
+low-predictability tertile, and the 95\% match-bootstrap interval just
+excludes zero. This is a genuine negative result, not a pipeline failure: both
+models beat their baselines decisively.
+\end{highlight}
+
+\section{What is working / not working yet}
+\begin{itemize}
+  \item \textbf{Working:} both models beat their baselines decisively
+        (top-1 3.8\% $\rightarrow$ 16.4\%; ROC-AUC 0.50 $\rightarrow$ 0.95),
+        so the negative result is not a broken-model artefact; controlling for
+        zone, pass length, direction and possession length leaves the
+        association small. Accuracy is the wrong headline in Task B: with a
+        7.6\% positive rate the majority classifier reaches 92.5\% accuracy
+        while detecting nothing, so PR-AUC is the honest metric --- and there
+        the random forest (0.597) beats logistic regression (0.562).
+  \item \textbf{Not working:} the effect is negligible --- $r=-0.015$ and a
+        $-0.29$ pp gap are close to nothing. The ``predictability trap'' is a
+        compelling idea this data does not support at the pass level.
+  \item \textbf{Not working:} the score is the maximum class probability of
+        a 50-zone model: it captures how \emph{concentrated} the distribution
+        is, not how \emph{exploitable} it is --- an opponent needs to know
+        \emph{which} route. Event data also shows that possession changed,
+        not why.
+\end{itemize}
+
+\section{Future Work}
+\begin{itemize}
+  \item \textbf{Sharper predictability measure} (exact route probability,
+        opponent-exploitable entropy) and \textbf{tracking data} to measure
+        real pressure and receiver options --- together, these attack the
+        negligible effect size and the coarse measure.
+  \item \textbf{Possession- and match-level scoring}, plus more leagues, so
+        the unit of analysis matches the tactical question.
+\end{itemize}\end{pcolumn}
+
+\end{postercolumns}
+\end{document}

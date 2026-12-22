@@ -1,0 +1,4 @@
+scenario,predictability,k,turnover_rate_pct,n_possessions,mean_passes_per_possession,ci_low_pct,ci_high_pct
+A. Low predictability (H1 counterfactual),0.0684,0.0041,0.6702,10000,11.563,,
+B. Moderate predictability (H1 counterfactual),0.1005,0.0041,0.6711,10000,11.563,,
+C. High predictability (H1 counterfactual),0.1509,0.0041,0.6738,10000,11.561,,

@@ -1,0 +1,120 @@
+===== PAGE 1 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 1
+Presentation Script
+The Predictability Trap — CSE490D Poster Presentation
+Tuesday, 22 December 2026 — BRAC University
+Read the numbers directly off this page. Everything here is taken from the actual result files, so nothing can drift out of sync with the
+poster.
+30-second introduction
+Our poster is 'The Predictability Trap: passing pattern predictability and turnover vulnerability in football using machine
+learning'. Every football team has a recognisable passing style, and we wanted to know a simple question: if a team's
+passing is very predictable, does it lose the ball more often? We analysed 106,970 passes from 98 real matches in the
+StatsBomb Open Data, trained a random forest to predict where the next pass goes, and turned that model into a
+predictability score. We then compared turnover rates across predictability levels. The honest answer is that the trap is not
+confirmed: the link we expected is weak and slightly negative, and we report it as preliminary.
+1-minute explanation
+We used StatsBomb Open Data: 98 matches, 45 teams, three competitions and seasons, 106,970 clean passes. The unit
+of analysis is one pass. We built three groups of features, all computed strictly before the pass: sequential, spatial and
+network-based. We split the data by match, so the model is always tested on matches it has never seen. A random forest
+predicts the next pass zone with 0.1642 top-1 accuracy against a 0.0375 majority baseline, and predicts possession loss
+with ROC-AUC 0.9496. We then used the model's confidence as a predictability score and split passes into tertiles.
+Turnover rates were 0.88%, 0.42% and 0.61% for low, medium and high predictability. The point-biserial correlation is
+-0.0154 with p = 0.0288, so the relationship is weak and slightly negative. Our hypothesis H1 is not supported on this data,
+and the poster says so.
+3-minute complete presentation script
+Opening (0:00-0:30)
+Good morning. Our poster is 'The Predictability Trap: passing pattern predictability and turnover vulnerability in football
+using machine learning'. The idea is simple. Every football team has a recognisable passing style. Coaches repeat patterns
+because patterns work. But a pattern that an opponent can anticipate might become a liability. We asked: does more
+predictable passing actually mean more turnovers?
+Gap and base paper (0:30-1:00)
+Previous work has studied passing networks. Our base paper, Garrido and colleagues in Scientific Reports 2020, built pitch
+passing networks and measured team consistency and identifiability, that is, how much a team repeats itself and how
+distinctive it is. That is descriptive. It tells you a team is consistent, but not whether consistency is risky. Expected Pass
+Turnovers, or xPT, by Peters and colleagues in 2024, went the other way and modelled the risk of a single pass. Nobody
+had connected the two, so that is our gap: is predictability, measured out of sample, associated with turnover risk?
+Data and method (1:00-1:50)
+We used StatsBomb Open Data: 98 matches, 45 teams, three competitions and seasons, 106,970 clean passes after
+cleaning. One row is one pass. We built sequential, spatial and network features, all computed only from information
+available before the pass, so no future information leaks in. We split by match: the model is always tested on matches it
+has never seen. Two tasks: predict the next pass zone, and predict whether the pass concedes possession.
+Results (1:50-2:30)
+On next-pass-zone prediction the random forest reaches 0.1642 top-1 accuracy, against 0.0375 for the most-frequent class
+and 0.0893 for a historical transition model, and 0.3898 top-3 accuracy. On turnover prediction the same random forest
+reaches ROC-AUC 0.9496, PR-AUC 0.5973 and F1 0.6145, far above the 0.50 chance baseline. So the machinery works:
+passing is genuinely learnable and turnover risk is genuinely predictable.
+The core result (2:30-3:00)
+Now the finding we did not expect. We split passes into tertiles by their out-of-sample predictability score. Turnover rates
+were 0.88% for low predictability, 0.42% for medium and 0.61% for high. The point-biserial correlation is -0.0154 and the
+High-minus-Low difference is -0.29 percentage points with a 95 percent bootstrap interval of [-0.613, -0.001]. The
+association is weak and slightly negative. We had hypothesised a positive relationship, so we report that H1 is not
+
+===== PAGE 2 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 2
+supported. The trap is a compelling idea that this data does not confirm, and we think the most likely reason is that our
+predictability measure captures how concentrated the passing distribution is, not how exploitable it is to an opponent.
+Simulation check (3:00-3:20)
+To check that this flat relationship is not an artefact of the model, we ran a Monte Carlo simulation: 10,000 possessions per
+scenario, each pass succeeding with probability one minus k times predictability, where k is calibrated on the real data (k =
+-0.0041). Turnover rates were 0.673% for low predictability, 0.6711% for moderate and 0.6693% for high. The four
+scenarios differ by about four thousandths of a percentage point, which reproduces the flat empirical result. Forcing the
+opposite sign of k, to assume H1 holds, still moves the rate only from 0.6702% to 0.6738%. So even the hypothetical
+version of our hypothesis is a very small effect. This is a scenario analysis, not a measurement.
+Section-by-section guide
+Column 1, Abstract
+One paragraph: the question, the data, the method, the numbers, and the fact that they are preliminary. Read the last two
+sentences first: that is what the examiner wants to hear.
+Column 1, Literature Review
+Grouped by idea, not by paper. Three groups: passing networks (Passos, Buldú, Grund), consistency and identifiability
+(Garrido, Herrera-Diestra, Buldú 2019, Rein and Memmert), and pass difficulty and turnovers (Anzer and Bauer, Peters,
+Decroos). The last sentence names the gap.
+Column 1, Research Objectives
+The research question in the highlighted box, then three numbered objectives. RQ1 to RQ5 are listed in the project brief but
+the poster condenses them into three objectives.
+Column 1, Dataset
+Source, coverage, unit of analysis, cleaning counts, label rates, and one honest limitation: no tracking data, so we cannot
+see the players off the ball.
+Column 2, EDA
+Three figures: pass distribution on the pitch, the pitch passing network of Barcelona in match 16023, and turnover rate by
+zone. Each caption states what we observed, why it matters, and how it changed the method.
+Column 2, Feature Summary
+7 features with mean, SD, min, max and missing percentage. Every value comes from the real table. The point of the table
+is the last note: features use only the past.
+Column 3, Methodology
+The TikZ flowchart, then the two formal definitions: passing pattern predictability, and turnover vulnerability.
+Column 3, Preliminary Results
+Two tables (Task A next-pass zone, Task B turnover) and the model comparison chart. Explain that both tasks beat their
+baselines.
+Column 4, Analysis
+The core figure, the highlighted preliminary finding, what works, what does not, then the simulation and future work. Be
+honest and specific here; examiners reward that.
+Numbers you must remember
+Number
+Value
+Passes analysed
+106,970
+Matches / teams
+98 / 45
+Turnover rate
+7.639%
+Next-pass-zone accuracy (RF) vs baseline
+0.1642 vs 0.0375
+Turnover ROC-AUC (RF)
+0.9496
+Turnover F1 (RF)
+0.6145
+Turnover rate by predictability tertile
+0.88% / 0.42% / 0.61%
+
+===== PAGE 3 =====
+CSE490D -- The Predictability Trap
+BRAC University -- CSE490D
+Page 3
+Point-biserial r (p)
+-0.0154 (0.0288)
+High - Low (pp) with 95% CI
+-0.29 [-0.613, -0.001]

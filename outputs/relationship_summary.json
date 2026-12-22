@@ -1,0 +1,40 @@
+{
+  "n_test_passes": 20193,
+  "n_test_matches": 24,
+  "tertile_cutoffs": [
+    0.0879145959675965,
+    0.11588744768804883
+  ],
+  "group_stats": [
+    {
+      "predictability_group": "Low",
+      "n": 6731,
+      "turnover_rate": 0.008765413757242609,
+      "mean_predictability": 0.07324084122489236
+    },
+    {
+      "predictability_group": "Medium",
+      "n": 6731,
+      "turnover_rate": 0.004159857376318526,
+      "mean_predictability": 0.10100882124282498
+    },
+    {
+      "predictability_group": "High",
+      "n": 6731,
+      "turnover_rate": 0.006091219729609271,
+      "mean_predictability": 0.14455734776812415
+    }
+  ],
+  "high_minus_low_turnover_pp": -0.29,
+  "bootstrap_ci95_pp": [
+    -0.613,
+    -0.001
+  ],
+  "bootstrap_p_two_sided": 0.049,
+  "point_biserial_r": -0.0154,
+  "point_biserial_p": 0.0288,
+  "spearman_rho": -0.0186,
+  "spearman_p": 0.008056,
+  "mean_predictability_low": 0.0732,
+  "mean_predictability_high": 0.1446
+}

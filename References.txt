@@ -1,0 +1,88 @@
+Verified References -- The Predictability Trap (CSE490D)
+========================================================
+
+Every entry below was checked against the Crossref REST API on the retrieval
+date shown at the end of this file. Author lists, titles, years, venues,
+volume/issue, page ranges and DOIs are taken from the Crossref record, not
+from memory.
+
+[1] D. Garrido, D. R. Antequera, J. Busquets, R. Lopez del Campo,
+    R. Resta Serra, S. Jos Vielcazat, and J. M. Buldu,
+    "Consistency and identifiability of football teams: a network science
+    perspective," Scientific Reports, vol. 10, art. 19735, 2020.
+    DOI: https://doi.org/10.1038/s41598-020-76835-3
+    (This is the BASE PAPER of the project.)
+
+[2] J. M. Buldu, J. Busquets, J. H. Martinez, J. L. Herrera-Diestra,
+    I. Echegoyen, J. Galeano, and J. Luque,
+    "Using Network Science to Analyse Football Passing Networks: Dynamics,
+    Space, Time, and the Multilayer Nature of the Game,"
+    Frontiers in Psychology, vol. 9, art. 1900, 2018.
+    DOI: https://doi.org/10.3389/fpsyg.2018.01900
+
+[3] P. Passos, K. Davids, D. Araujo, N. Paz, J. Minguens, and J. Mendes,
+    "Networks as a novel tool for studying team ball sports as complex social
+    systems," Journal of Science and Medicine in Sport, vol. 14, no. 2,
+    pp. 170-176, 2011.
+    DOI: https://doi.org/10.1016/j.jsams.2010.10.459
+
+[4] T. U. Grund,
+    "Network structure and team performance: The case of English Premier
+    League soccer teams," Social Networks, vol. 34, no. 4, pp. 682-690, 2012.
+    DOI: https://doi.org/10.1016/j.socnet.2012.08.004
+
+[5] J. L. Herrera-Diestra, I. Echegoyen, J. H. Martinez, D. Garrido,
+    J. Busquets, F. Seirul.lo, and J. M. Buldu,
+    "Pitch networks reveal organizational and spatial patterns of
+    Guardiola's F.C. Barcelona," Chaos, Solitons & Fractals, vol. 138,
+    art. 109934, 2020.
+    DOI: https://doi.org/10.1016/j.chaos.2020.109934
+
+[6] J. M. Buldu, J. Busquets, I. Echegoyen, and F. Seirul.lo,
+    "Defining a historic football team: Using Network Science to analyze
+    Guardiola's F.C. Barcelona," Scientific Reports, vol. 9, art. 13602,
+    2019.
+    DOI: https://doi.org/10.1038/s41598-019-49969-2
+
+[7] R. Rein and D. Memmert,
+    "Big data and tactical analysis in elite soccer: future challenges and
+    opportunities for sports science," SpringerPlus, vol. 5, no. 1,
+    art. 1410, 2016.
+    DOI: https://doi.org/10.1186/s40064-016-3108-2
+
+[8] T. Decroos, J. Van Haaren, and J. Davis,
+    "Automatic Discovery of Tactics in Spatio-Temporal Soccer Match Data,"
+    in Proceedings of the 24th ACM SIGKDD International Conference on
+    Knowledge Discovery & Data Mining, pp. 223-232, 2018.
+    DOI: https://doi.org/10.1145/3219819.3219832
+
+[9] G. Anzer and P. Bauer,
+    "Expected passes: Determining the difficulty of a pass in football
+    (soccer) using spatio-temporal data," Data Mining and Knowledge
+    Discovery, vol. 36, no. 1, pp. 295-317, 2022.
+    DOI: https://doi.org/10.1007/s10618-021-00810-3
+
+[10] A. J. Peters, N. Parmar, M. Davies, M. Reeves, M. Sormaz, and N. James,
+     "Expected Pass Turnovers (xPT) - a model to analyse turnovers from
+     passing events in football," Journal of Sports Sciences, vol. 42,
+     no. 11, pp. 1002-1010, 2024.
+     DOI: https://doi.org/10.1080/02640414.2024.2379697
+
+
+Data source
+-----------
+StatsBomb Open Data
+  Repository: https://github.com/statsbomb/open-data
+  Licence:    CC BY-NC-SA 4.0 (attribution to StatsBomb required)
+  Competitions used: La Liga 2018/2019 (competition 11, season 4),
+  La Liga 2020/2021 (competition 11, season 90),
+  Ligue 1 2022/2023 (competition 7, season 235).
+
+Verification method
+-------------------
+Each DOI was resolved through the Crossref REST API:
+  https://api.crossref.org/works/<DOI>
+and the author list, title, year, venue, volume, issue and page range in the
+bibliography above were copied from that record.
+
+Retrieved: 21 December 2026

@@ -1,0 +1,11 @@
+\documentclass{article}
+\makeatletter
+% Restore LaTeX's own \csname, which a user macro may have shadowed.
+\expandafter\let\csname\@csname
+% Restore \endcsname if needed (it is a primitive in LaTeX).
+% Provide \bibcite entries so \@citex can resolve them.
+\bibitem{garrido2020}{1}
+\bibitem{buldu2018}{2}
+\begin{document}
+Test: \cite{garrido2020} \cite{buldu2018}.
+\end{document}

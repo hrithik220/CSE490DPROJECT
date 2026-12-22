@@ -1,0 +1,13 @@
+,turnover
+progress,0.2656143487372565
+pass_distance,0.21227292415869495
+same_zone_repeat,-0.06397951982723571
+time_since_prev_event,0.05794504012020641
+distance_to_goal,-0.04370161708852234
+net_entropy,-0.04177011480512009
+transition_prob_so_far,-0.0342666034157263
+net_clustering,-0.030509233811347212
+net_top_route_share,0.0278039021073199
+team_zone_share_so_far,-0.027689048060222085
+possession_pass_number,-0.021979566429274473
+net_density,0.012230184852822231

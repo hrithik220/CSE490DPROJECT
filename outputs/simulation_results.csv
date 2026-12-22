@@ -1,0 +1,5 @@
+scenario,predictability,k,turnover_rate_pct,n_possessions,mean_passes_per_possession,ci_low_pct,ci_high_pct
+A. Low predictability,0.0684,-0.0041,0.673,10000,11.561,0.673,0.673
+B. Moderate predictability,0.1005,-0.0041,0.6711,10000,11.563,0.6711,0.6711
+C. High predictability,0.1509,-0.0041,0.6693,10000,11.564,0.6693,0.6693
+D. Adaptive passing,0.1509,-0.0041,0.6693,10000,11.564,0.6693,0.6693
